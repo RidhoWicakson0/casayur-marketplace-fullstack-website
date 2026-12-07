@@ -164,12 +164,12 @@ export default function Checkout({
         <>
             <Head title="Checkout Pesanan - Casayur" />
             <SiteHeader poOpen={poOpen} />
-            <main className="min-h-screen bg-ink text-paper">
+            <main className="min-h-screen bg-background text-ink">
                 <section className="mx-auto w-full max-w-[1200px] px-[clamp(20px,5vw,48px)] py-10 sm:py-14">
                     <div className="mb-8">
                         <Link
                             href="/products"
-                            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper/70 transition-colors hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf"
+                            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-ink transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf"
                         >
                             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                             Kembali ke Katalog Produk
@@ -177,7 +177,7 @@ export default function Checkout({
                         <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
                             Checkout Pesanan
                         </h1>
-                        <p className="mt-2 text-sm text-paper/70">
+                        <p className="mt-2 text-sm text-muted-ink">
                             Periksa produk pilihan Anda, tentukan metode penerimaan dan pembayaran.
                         </p>
                     </div>
@@ -203,7 +203,7 @@ export default function Checkout({
                                         <p className="mt-3 text-sm text-muted-ink">Keranjang Anda masih kosong.</p>
                                         <Link
                                             href="/products"
-                                            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-leaf px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-leaf-deep"
+                                            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-leaf px-4 py-2 text-xs font-semibold text-paper transition-colors hover:bg-leaf-deep"
                                         >
                                             Mulai Belanja
                                         </Link>
@@ -289,7 +289,7 @@ export default function Checkout({
                                                 <button
                                                     type="button"
                                                     onClick={() => addItem(product)}
-                                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-leaf/10 px-3 py-1.5 text-xs font-semibold text-leaf transition-colors hover:bg-leaf hover:text-white focus-visible:outline-none"
+                                                    className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-leaf/10 px-3 py-1.5 text-xs font-semibold text-leaf transition-colors hover:bg-leaf hover:text-paper focus-visible:outline-none"
                                                 >
                                                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                                                     Tambah
@@ -498,7 +498,7 @@ export default function Checkout({
                                     <button
                                         type="submit"
                                         disabled={processing || items.length === 0 || (data.method === 'delivery' && calculationError !== '')}
-                                        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-leaf py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-leaf-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-leaf py-3 text-sm font-bold text-paper shadow-md transition-all hover:bg-leaf-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         <Check className="h-4 w-4" aria-hidden="true" />
                                         {processing ? 'Memproses Pesanan...' : 'Konfirmasi & Buat Pesanan'}

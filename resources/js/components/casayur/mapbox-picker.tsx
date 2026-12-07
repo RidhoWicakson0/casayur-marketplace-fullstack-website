@@ -11,6 +11,12 @@ type MapboxPickerProps = {
 
 const DEFAULT_LAT = -6.9141;
 const DEFAULT_LNG = 109.3789;
+const MAP_STYLE_LIGHT = 'mapbox://styles/mapbox/streets-v12';
+const MAP_STYLE_DARK = 'mapbox://styles/mapbox/dark-v11';
+
+function currentMapStyle() {
+    return document.documentElement.classList.contains('dark') ? MAP_STYLE_DARK : MAP_STYLE_LIGHT;
+}
 
 export function MapboxPicker({ lat, lng, onChange }: MapboxPickerProps) {
     const page = usePage();
@@ -38,7 +44,7 @@ export function MapboxPicker({ lat, lng, onChange }: MapboxPickerProps) {
 
             const instance = new mapboxgl.Map({
                 container: container.current,
-                style: 'mapbox://styles/mapbox/streets-v12',
+                style: currentMapStyle(),
                 center: [start.current.lng, start.current.lat],
                 zoom: 15,
             });
@@ -70,6 +76,16 @@ export function MapboxPicker({ lat, lng, onChange }: MapboxPickerProps) {
     }, [token]);
 
     useEffect(() => {
+        const observer = new MutationObserver(() => {
+            map.current?.setStyle(currentMapStyle());
+        });
+
+        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+        return () => observer.disconnect();
+    }, []);
+
+    useEffect(() => {
         if (!map.current || !marker.current) {
             return;
         }
@@ -86,7 +102,7 @@ export function MapboxPicker({ lat, lng, onChange }: MapboxPickerProps) {
 
     if (failed) {
         return (
-            <div className="rounded-xl border border-line bg-paper p-4 text-xs text-muted-ink">
+            <div className="rounded-xl border border-line bg-background p-4 text-xs text-muted-ink">
                 <p className="font-semibold text-ink">Peta belum dapat dimuat.</p>
                 <p className="mt-1">
                     Titik antar tetap tercatat pada {lat.toFixed(5)}, {lng.toFixed(5)}. Hubungi admin bila peta tidak muncul.

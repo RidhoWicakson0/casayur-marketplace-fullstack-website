@@ -15,21 +15,40 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-function isCartItem(value: unknown): value is CartItem {
+function toFiniteNumber(value: unknown): number | null {
+    const parsed = typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : Number.NaN;
+
+    return Number.isFinite(parsed) ? parsed : null;
+}
+
+function parseCartItem(value: unknown): CartItem | null {
     if (!value || typeof value !== 'object') {
-        return false;
+        return null;
     }
 
     const item = value as Partial<CartItem>;
 
-    return (
-        typeof item.productId === 'number' &&
-        typeof item.name === 'string' &&
-        (item.category === 'ready' || item.category === 'po') &&
-        typeof item.price === 'number' &&
-        typeof item.qty === 'number' &&
-        typeof item.stock === 'number'
-    );
+    if (typeof item.name !== 'string' || (item.category !== 'ready' && item.category !== 'po')) {
+        return null;
+    }
+
+    const productId = toFiniteNumber(item.productId);
+    const price = toFiniteNumber(item.price);
+    const qty = toFiniteNumber(item.qty);
+    const stock = toFiniteNumber(item.stock);
+
+    if (productId === null || price === null || qty === null || stock === null) {
+        return null;
+    }
+
+    return {
+        productId,
+        name: item.name,
+        category: item.category,
+        price,
+        qty,
+        stock,
+    };
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
@@ -48,7 +67,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
                 const parsed: unknown = JSON.parse(raw);
 
                 if (Array.isArray(parsed)) {
-                    setItems(parsed.filter(isCartItem));
+                    setItems(parsed.map(parseCartItem).filter((item): item is CartItem => item !== null));
                 }
             }
         } catch {
@@ -81,9 +100,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
                         productId: product.id,
                         name: product.name,
                         category: product.category,
-                        price: product.price,
+                        price: Number(product.price),
                         qty: Math.min(qty, product.stock),
-                        stock: product.stock,
+                        stock: Number(product.stock),
                     },
                 ];
             }
@@ -94,9 +113,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
                           ...item,
                           name: product.name,
                           category: product.category,
-                          price: product.price,
+                          price: Number(product.price),
                           qty: Math.min(item.qty + qty, product.stock),
-                          stock: product.stock,
+                          stock: Number(product.stock),
                       }
                     : item,
             );
