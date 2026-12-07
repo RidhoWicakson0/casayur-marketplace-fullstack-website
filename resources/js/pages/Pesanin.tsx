@@ -18,22 +18,22 @@ export default function Pesanin() {
         <>
             <Head title="Pesanin - Belanja Langsung di Pasar" />
             <SiteHeader />
-            <main className="min-h-screen bg-ink text-paper">
-                <section className="mx-auto w-full max-w-[1200px] px-[clamp(20px,5vw,48px)] pt-32 pb-20 text-center">
+            <main className="min-h-screen bg-paper text-ink">
+                <section className="w-full bg-surface px-[clamp(20px,5vw,48px)] pt-32 pb-20 text-center">
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf">
                         BELANJA DIBANTU ADMIN
                     </p>
                     <h1 className="mx-auto mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                         Pesanin: belanja pasar langsung.
                     </h1>
-                    <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-paper/70">
+                    <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-ink">
                         Kami membelanjakan langsung pesanan Anda ke pasar, memastikan kualitas terbaik dan kesegaran bahan terjaga sampai di depan pintu Anda.
                     </p>
                     <a
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-leaf px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-leaf-deep"
+                        className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-leaf px-8 py-3 text-base font-semibold text-paper transition-colors hover:bg-leaf-deep"
                     >
                         <MessageCircle className="h-5 w-5" aria-hidden="true" />
                         Pesan Sekarang di WhatsApp
