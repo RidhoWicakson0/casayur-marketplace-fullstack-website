@@ -59,7 +59,7 @@ export default function ProductDetail({ product, poOpen = false }: { product: Pr
         <>
             <Head title={product.name} />
             <SiteHeader poOpen={poOpen} />
-            <main className="min-h-screen bg-ink text-paper">
+            <main className="min-h-screen bg-[--ink] text-[--paper]">
                 <section className="mx-auto w-full max-w-[1200px] px-[clamp(20px,5vw,48px)] py-12 sm:py-20">
                     <Link href="/products" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-ink transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf">
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />

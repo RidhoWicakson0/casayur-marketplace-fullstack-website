@@ -3,11 +3,11 @@ import { useForm } from '@inertiajs/react';
 
 export default function Index({ orders = [] }) {
     return (
-        <div className="min-h-screen max-w-6xl mx-auto bg-ink p-8 text-paper">
+        <div className="min-h-screen max-w-6xl mx-auto bg-[--ink] p-8 text-[--paper]">
             <h1 className="text-2xl font-bold mb-6">Dashboard Pesanan</h1>
-            <div className="overflow-hidden rounded border border-line bg-surface">
+            <div className="overflow-hidden rounded border border-[--line] bg-[--surface]">
                 <table className="w-full text-sm">
-                    <thead className="bg-surface">
+                    <thead className="bg-[--surface]">
                         <tr>
                             <th className="p-3 text-left">ID</th>
                             <th className="p-3 text-left">Tipe</th>
@@ -42,11 +42,11 @@ function OrderRow({ order }) {
             <td className="p-3 uppercase">{order.type}</td>
             <td className="p-3">{order.status}</td>
             <td className="p-3">
-                <select value={form.data.status} onChange={updateStatus} disabled={form.processing} className="rounded border border-line bg-surface p-2 text-ink color-scheme-light-dark">
-                    <option className="bg-surface text-ink" value="pending">Pending</option>
-                    <option className="bg-surface text-ink" value="processing">Diproses</option>
-                    <option className="bg-surface text-ink" value="completed">Selesai</option>
-                    <option className="bg-surface text-ink" value="cancelled">Dibatalkan</option>
+                <select value={form.data.status} onChange={updateStatus} disabled={form.processing} className="rounded border border-[--line] bg-[--surface] p-2 text-[--ink] color-scheme-light-dark">
+                    <option className="bg-[--surface] text-[--ink]" value="pending">Pending</option>
+                    <option className="bg-[--surface] text-[--ink]" value="processing">Diproses</option>
+                    <option className="bg-[--surface] text-[--ink]" value="completed">Selesai</option>
+                    <option className="bg-[--surface] text-[--ink]" value="cancelled">Dibatalkan</option>
                 </select>
             </td>
         </tr>

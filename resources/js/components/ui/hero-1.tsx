@@ -61,14 +61,14 @@ export function Hero({
 
       {/* Title */}
       <h1
-        className="animate-fade-in -translate-y-4 mx-auto max-w-5xl text-balance py-6 font-display text-5xl font-semibold leading-[0.96] tracking-tight text-ink transition-colors duration-150 dark:text-paper sm:text-6xl md:text-7xl lg:text-8xl"
+        className="animate-fade-in -translate-y-4 mx-auto max-w-5xl text-balance py-6 font-display text-5xl font-semibold leading-[0.96] tracking-tight text-[--ink] transition-colors duration-150 dark:text-[--paper] sm:text-6xl md:text-7xl lg:text-8xl"
       >
         {title}
       </h1>
 
       {/* Subtitle */}
       <p
-        className="animate-fade-in mb-12 -translate-y-4 text-balance text-lg tracking-tight text-muted-ink transition-colors duration-150 md:text-xl"
+        className="animate-fade-in mb-12 -translate-y-4 text-balance text-lg tracking-tight text-[--muted-ink] transition-colors duration-150 md:text-xl"
       >
         {subtitle}
       </p>

@@ -25,13 +25,13 @@ type ScrollStyle = CSSProperties & { '--scroll-duration': string }
 
 export function TestimonialCard({ quote, authorName, authorTitle, avatarUrl }: Testimonial) {
   return (
-    <article className="flex w-[min(82vw,24rem)] shrink-0 flex-col gap-4 rounded-2xl border border-line bg-surface p-6 text-left shadow-sm">
-      <p className="text-base leading-relaxed text-ink">“{quote}”</p>
+    <article className="flex w-[min(82vw,24rem)] shrink-0 flex-col gap-4 rounded-2xl border border-[--line] bg-[--surface] p-6 text-left shadow-sm">
+      <p className="text-base leading-relaxed text-[--ink]">“{quote}”</p>
       <div className="mt-auto flex items-center gap-3">
-        <img src={avatarUrl} alt="" className="h-11 w-11 rounded-full bg-paper object-cover" />
+        <img src={avatarUrl} alt="" className="h-11 w-11 rounded-full bg-[--paper] object-cover" />
         <div>
-          <h3 className="text-sm font-semibold text-ink">{authorName}</h3>
-          <p className="text-xs text-muted-ink">{authorTitle}</p>
+          <h3 className="text-sm font-semibold text-[--ink]">{authorName}</h3>
+          <p className="text-xs text-[--muted-ink]">{authorTitle}</p>
         </div>
       </div>
     </article>
@@ -56,8 +56,8 @@ export default function TestimonialsSection({ data }: { data: TestimonialsData }
   return (
     <div className="flex w-full flex-col items-center gap-10">
       <div className="max-w-2xl text-center">
-        <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{data.title}</h2>
-        <p className="mt-3 text-base leading-relaxed text-muted-ink">{data.subtitle}</p>
+        <h2 className="font-display text-3xl font-semibold tracking-tight text-[--ink] sm:text-4xl">{data.title}</h2>
+        <p className="mt-3 text-base leading-relaxed text-[--muted-ink]">{data.subtitle}</p>
       </div>
       <div className="flex w-full flex-col gap-5">
         {data.rows.map((row) => (

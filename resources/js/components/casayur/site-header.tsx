@@ -64,12 +64,12 @@ function ThemeControl() {
             onClick={toggleTheme}
             aria-label={isDark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'}
             title={isDark ? 'Tema terang' : 'Tema gelap'}
-            className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-md border border-line bg-background text-ink transition-colors hover:border-leaf focus:outline-none"
+            className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-md border border-[--line] bg-background text-[--ink] transition-colors hover:border-[--leaf] focus:outline-none"
         >
             {isDark ? (
-                <Sun className="h-5 w-5 text-turmeric" aria-hidden="true" />
+                <Sun className="h-5 w-5 text-[--turmeric]" aria-hidden="true" />
             ) : (
-                <Moon className="h-5 w-5 text-ink" aria-hidden="true" />
+                <Moon className="h-5 w-5 text-[--ink]" aria-hidden="true" />
             )}
         </button>
     );
@@ -88,7 +88,7 @@ function NavLink({
         <a
             href={href}
             onClick={onClick}
-            className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted-ink transition-colors hover:text-ink"
+            className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-[--muted-ink] transition-colors hover:text-[--ink]"
         >
             {children}
         </a>
@@ -141,10 +141,10 @@ export function SiteHeader({ poOpen = false }: { poOpen?: boolean }) {
                     <Link
                         href="/"
                         aria-label="Casayur, kembali ke beranda"
-                        className="inline-flex min-h-11 items-center gap-1.5 font-display text-2xl font-bold tracking-tight text-ink"
+                        className="inline-flex min-h-11 items-center gap-1.5 font-display text-2xl font-bold tracking-tight text-[--ink]"
                     >
-                        <Leaf className="h-5 w-5 text-leaf" aria-hidden="true" />
-                        casayur<span className="text-leaf">.</span>
+                        <Leaf className="h-5 w-5 text-[--leaf]" aria-hidden="true" />
+                        casayur<span className="text-[--leaf]">.</span>
                     </Link>
                 </div>
 
@@ -162,11 +162,11 @@ export function SiteHeader({ poOpen = false }: { poOpen?: boolean }) {
                         <Link
                             href="/checkout"
                             aria-label={`Keranjang, ${count} item`}
-                            className="relative inline-flex min-h-10 min-w-10 items-center justify-center rounded-md border border-line bg-background text-ink transition-colors hover:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf"
+                            className="relative inline-flex min-h-10 min-w-10 items-center justify-center rounded-md border border-[--line] bg-background text-[--ink] transition-colors hover:border-[--leaf] focus:outline-none focus:ring-2 focus:ring-[--leaf]"
                         >
                             <ShoppingBasket className="h-5 w-5" aria-hidden="true" />
                             {count > 0 && (
-                                <span key={count} aria-hidden="true" className="absolute -top-1 -right-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-leaf px-1 text-[10px] font-semibold text-white tabular-nums">
+                                <span key={count} aria-hidden="true" className="absolute -top-1 -right-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[--leaf] px-1 text-[10px] font-semibold text-white tabular-nums">
                                     {count}
                                 </span>
                             )}
@@ -181,37 +181,37 @@ export function SiteHeader({ poOpen = false }: { poOpen?: boolean }) {
                             <button
                                 type="button"
                                 aria-label="Menu akun pengguna"
-                                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-background text-ink transition-colors hover:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf"
+                                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[--line] bg-background text-[--ink] transition-colors hover:border-[--leaf] focus:outline-none focus:ring-2 focus:ring-[--leaf]"
                             >
                                 <Avatar className="pointer-events-none h-8 w-8">
                                     <AvatarImage src={user?.avatar_url || ''} alt={user?.name || "Avatar Profil"} />
-                                    <AvatarFallback className="bg-background text-ink font-medium text-xs">
+                                    <AvatarFallback className="bg-background text-[--ink] font-medium text-xs">
                                         {user?.name ? user.name.slice(0, 2).toUpperCase() : <User className="h-4 w-4" />}
                                     </AvatarFallback>
                                 </Avatar>
                             </button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="z-50 w-56 border border-line bg-background text-ink shadow-lg">
+                        <DropdownMenuContent align="end" className="z-50 w-56 border border-[--line] bg-background text-[--ink] shadow-lg">
                             {isLoggedIn ? (
                                 <>
-                                    <div className="border-b border-line px-3 py-2 text-xs">
-                                        <p className="font-semibold text-ink truncate">{user?.name}</p>
-                                        <p className="text-muted-ink truncate">{user?.email}</p>
+                                    <div className="border-b border-[--line] px-3 py-2 text-xs">
+                                        <p className="font-semibold text-[--ink] truncate">{user?.name}</p>
+                                        <p className="text-[--muted-ink] truncate">{user?.email}</p>
                                     </div>
                                     {user?.role === 'admin' && (
-                                        <DropdownMenuItem asChild className="cursor-pointer hover:bg-paper">
+                                        <DropdownMenuItem asChild className="cursor-pointer hover:bg-[--paper]">
                                             <Link href="/admin" className="flex w-full items-center font-medium text-leaf">
                                                 <span>Panel Admin</span>
                                             </Link>
                                         </DropdownMenuItem>
                                     )}
-                                    <DropdownMenuItem asChild className="cursor-pointer hover:bg-paper">
+                                    <DropdownMenuItem asChild className="cursor-pointer hover:bg-[--paper]">
                                         <Link href="/profile" className="flex w-full items-center">
                                             <Settings className="mr-2 h-4 w-4" />
                                             <span>Edit Profil</span>
                                         </Link>
                                     </DropdownMenuItem>
-                                    <DropdownMenuItem asChild className="cursor-pointer hover:bg-paper">
+                                    <DropdownMenuItem asChild className="cursor-pointer hover:bg-[--paper]">
                                         <Link href="/history" className="flex w-full items-center">
                                             <History className="mr-2 h-4 w-4" />
                                             <span>Riwayat Pesanan</span>
@@ -219,7 +219,7 @@ export function SiteHeader({ poOpen = false }: { poOpen?: boolean }) {
                                     </DropdownMenuItem>
                                     <DropdownMenuItem
                                         onClick={() => router.post('/logout')}
-                                        className="cursor-pointer text-danger hover:bg-paper flex w-full items-center"
+                                        className="cursor-pointer text-danger hover:bg-[--paper] flex w-full items-center"
                                     >
                                         <LogOut className="mr-2 h-4 w-4" />
                                         <span>Logout</span>
@@ -227,10 +227,10 @@ export function SiteHeader({ poOpen = false }: { poOpen?: boolean }) {
                                 </>
                             ) : (
                                 <>
-                                    <DropdownMenuItem asChild className="cursor-pointer hover:bg-paper">
+                                    <DropdownMenuItem asChild className="cursor-pointer hover:bg-[--paper]">
                                         <Link href={register()} className="w-full">Sign Up</Link>
                                     </DropdownMenuItem>
-                                    <DropdownMenuItem asChild className="cursor-pointer hover:bg-paper">
+                                    <DropdownMenuItem asChild className="cursor-pointer hover:bg-[--paper]">
                                         <Link href={login()} className="w-full">Sign In</Link>
                                     </DropdownMenuItem>
                                 </>
@@ -244,7 +244,7 @@ export function SiteHeader({ poOpen = false }: { poOpen?: boolean }) {
                         aria-expanded={open}
                         aria-controls="mobile-menu"
                         aria-label={open ? 'Tutup menu' : 'Buka menu'}
-                        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md border border-line bg-background text-ink transition-colors hover:border-leaf lg:hidden"
+                        className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md border border-[--line] bg-background text-[--ink] transition-colors hover:border-[--leaf] lg:hidden"
                     >
                         {open ? (
                             <X className="h-5 w-5" aria-hidden="true" />
@@ -263,17 +263,17 @@ export function SiteHeader({ poOpen = false }: { poOpen?: boolean }) {
                         <NavLink href="/#layanan" onClick={closeMenu}>Layanan</NavLink>
                         <NavLink href="/#tentang" onClick={closeMenu}>Tentang</NavLink>
 
-                        <div className="mt-2 border-t border-line pt-3 flex items-center justify-between">
-                            <span className="text-sm font-medium text-muted-ink">Tema Tampilan</span>
+                        <div className="mt-2 border-t border-[--line] pt-3 flex items-center justify-between">
+                            <span className="text-sm font-medium text-[--muted-ink]">Tema Tampilan</span>
                             <ThemeControl />
                         </div>
 
-                        <div className="mt-2 border-t border-line pt-3 flex flex-col gap-2">
+                        <div className="mt-2 border-t border-[--line] pt-3 flex flex-col gap-2">
                              {isLoggedIn ? (
                                 <>
                                     <div className="px-3 py-1">
                                         <p className="text-sm font-semibold">{user?.name}</p>
-                                        <p className="text-xs text-muted-ink">{user?.email}</p>
+                                        <p className="text-xs text-[--muted-ink]">{user?.email}</p>
                                     </div>
                                     {user?.role === 'admin' && (
                                         <NavLink href="/admin" onClick={closeMenu}>Panel Admin</NavLink>
