@@ -18,8 +18,8 @@ export default function Pesanin() {
         <>
             <Head title="Pesanin - Belanja Langsung di Pasar" />
             <SiteHeader />
-            <main className="min-h-screen bg-paper text-ink">
-                <section className="w-full bg-surface px-[clamp(20px,5vw,48px)] pt-32 pb-20 text-center">
+            <main className="min-h-screen bg-background text-ink">
+                <section className="w-full px-[clamp(20px,5vw,48px)] pt-32 pb-20 text-center">
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf">
                         BELANJA DIBANTU ADMIN
                     </p>
@@ -40,7 +40,7 @@ export default function Pesanin() {
                     </a>
                 </section>
 
-                <section className="bg-paper px-[clamp(20px,5vw,48px)] py-20 text-center text-ink">
+                <section className="bg-background px-[clamp(20px,5vw,48px)] py-20 text-center text-ink">
                     <div className="mx-auto max-w-[1200px]">
                         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf">
                             CARA PESAN
