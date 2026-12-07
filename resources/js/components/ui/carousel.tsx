@@ -122,7 +122,7 @@ export const CarouselPrevious = React.forwardRef<
       onClick={scrollPrev}
       disabled={!canScrollPrev}
       className={cn(
-        "inline-flex h-10 w-10 items-center justify-center rounded-full border border-[--line] bg-[--surface] text-[--ink] shadow-sm transition-opacity hover:border-[--leaf] disabled:pointer-events-none disabled:opacity-30",
+        "inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink shadow-sm transition-opacity hover:border-leaf disabled:pointer-events-none disabled:opacity-30",
         className
       )}
       aria-label="Previous slide"
@@ -146,7 +146,7 @@ export const CarouselNext = React.forwardRef<
       onClick={scrollNext}
       disabled={!canScrollNext}
       className={cn(
-        "inline-flex h-10 w-10 items-center justify-center rounded-full border border-[--line] bg-[--surface] text-[--ink] shadow-sm transition-opacity hover:border-[--leaf] disabled:pointer-events-none disabled:opacity-30",
+        "inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink shadow-sm transition-opacity hover:border-leaf disabled:pointer-events-none disabled:opacity-30",
         className
       )}
       aria-label="Next slide"

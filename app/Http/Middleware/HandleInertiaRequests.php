@@ -40,6 +40,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'mapboxToken' => config('casayur.mapbox_token'),
             'auth' => [
                 'user' => $user,
             ],

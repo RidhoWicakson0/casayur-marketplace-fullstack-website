@@ -18,8 +18,8 @@ class CheckoutPaymentTest extends TestCase
 
         $response = $this->post('/checkout', [
             'items' => [['product_id' => $product->id, 'qty' => 1]],
-            'lat' => -6.2,
-            'lng' => 106.8166,
+            'lat' => -6.9150,
+            'lng' => 109.3789,
             'method' => 'delivery',
             'payment_method' => 'manual',
             'address' => 'Jl. Sayur 1',

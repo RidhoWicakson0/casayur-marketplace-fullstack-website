@@ -62,7 +62,7 @@ export default function Profile({ user }: { user: UserData }) {
         <>
             <Head title="Profil Saya - Casayur" />
             <SiteHeader poOpen={false} />
-            <main className="min-h-screen bg-[--ink] text-[--paper]">
+            <main className="min-h-screen bg-ink text-paper">
                 <section className="mx-auto w-full max-w-[900px] px-[clamp(20px,5vw,48px)] py-12 sm:py-20">
                     <div className="mb-8">
                         <Link
@@ -85,7 +85,7 @@ export default function Profile({ user }: { user: UserData }) {
                             <form onSubmit={handleSubmit} className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
                                 <div className="mb-8 flex flex-col items-center gap-5 sm:flex-row">
                                     <div className="relative group">
-                                        <Avatar className="h-28 w-28 rounded-full border-2 border-line bg-background text-[--ink] shadow-sm">
+                                        <Avatar className="h-28 w-28 rounded-full border-2 border-line bg-background text-ink shadow-sm">
                                             <AvatarImage
                                                 src={previewUrl || ''}
                                                 alt={user.name || 'Foto Profil'}

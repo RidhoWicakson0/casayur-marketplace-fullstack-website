@@ -18,8 +18,8 @@ class CheckoutCalculationTest extends TestCase
 
         $response = $this->travelTo(Carbon::parse('2026-11-11 10:00'), function () use ($ready, $po) {
             return $this->postJson(route('checkout.calculate'), [
-                'lat' => -6.2100,
-                'lng' => 106.8166,
+                'lat' => -6.9150,
+                'lng' => 109.3789,
                 'method' => 'delivery',
                 'items' => [
                     ['product_id' => $ready->id, 'qty' => 1],
@@ -40,8 +40,8 @@ class CheckoutCalculationTest extends TestCase
         $ready = Product::create(['name' => 'Bayam', 'category' => 'ready', 'price' => 10000, 'stock' => 5]);
 
         $response = $this->postJson(route('checkout.calculate'), [
-            'lat' => -6.2600,
-            'lng' => 106.8166,
+            'lat' => -6.9600,
+            'lng' => 109.3789,
             'method' => 'delivery',
             'items' => [['product_id' => $ready->id, 'qty' => 1]],
         ]);
@@ -55,8 +55,8 @@ class CheckoutCalculationTest extends TestCase
 
         $response = $this->travelTo(Carbon::parse('2026-11-11 08:00'), function () use ($po) {
             return $this->postJson(route('checkout.calculate'), [
-                'lat' => -6.2100,
-                'lng' => 106.8166,
+                'lat' => -6.9150,
+                'lng' => 109.3789,
                 'method' => 'delivery',
                 'items' => [['product_id' => $po->id, 'qty' => 1]],
             ]);
@@ -70,8 +70,8 @@ class CheckoutCalculationTest extends TestCase
         $ready = Product::create(['name' => 'Bayam', 'category' => 'ready', 'price' => 10000, 'stock' => 5]);
 
         $response = $this->postJson(route('checkout.calculate'), [
-            'lat' => -6.5000,
-            'lng' => 106.8166,
+            'lat' => -7.1000,
+            'lng' => 109.3789,
             'method' => 'delivery',
             'items' => [['product_id' => $ready->id, 'qty' => 1]],
         ]);

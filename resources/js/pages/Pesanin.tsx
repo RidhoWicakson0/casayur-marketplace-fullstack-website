@@ -1,10 +1,10 @@
 import { Head } from '@inertiajs/react';
-import { SiteHeader } from '@/components/casayur/site-header';
+import { MessageCircle, PackageCheck, ShoppingBasket, Truck } from 'lucide-react';
 import { SiteFooter } from '@/components/casayur/site-footer';
-import { ShoppingBasket, MessageCircle, Truck, PackageCheck } from 'lucide-react';
+import { SiteHeader } from '@/components/casayur/site-header';
 
 export default function Pesanin() {
-    const waNumber = '6283141267423'; // Ganti dengan nomor WA asli
+    const waNumber = '6283141267423';
     const waUrl = `https://wa.me/${waNumber}?text=Halo%20Casayur%2C%20saya%20ingin%20memesan%20belanjaan.`;
 
     const steps = [
@@ -18,39 +18,58 @@ export default function Pesanin() {
         <>
             <Head title="Pesanin - Belanja Langsung di Pasar" />
             <SiteHeader />
-            <main className="min-h-screen bg-[--ink] pt-20 text-[--paper]">
-                <div className="mx-auto max-w-4xl px-4 py-16 text-center">
-                    <h1 className="font-display text-5xl font-bold tracking-tight mb-6">Pesanin: Belanja Pasar Langsung</h1>
-                    <p className="text-xl text-muted-ink mb-10 max-w-2xl mx-auto">
+            <main className="min-h-screen bg-ink text-paper">
+                <section className="mx-auto w-full max-w-[1200px] px-[clamp(20px,5vw,48px)] pt-32 pb-20 text-center">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf">
+                        BELANJA DIBANTU ADMIN
+                    </p>
+                    <h1 className="mx-auto mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                        Pesanin: belanja pasar langsung.
+                    </h1>
+                    <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-paper/70">
                         Kami membelanjakan langsung pesanan Anda ke pasar, memastikan kualitas terbaik dan kesegaran bahan terjaga sampai di depan pintu Anda.
                     </p>
-                    <a 
+                    <a
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl bg-leaf px-8 py-4 text-lg font-semibold text-white hover:bg-leaf-deep transition-all"
+                        className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-leaf px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-leaf-deep"
                     >
-                        <MessageCircle className="h-5 w-5" />
+                        <MessageCircle className="h-5 w-5" aria-hidden="true" />
                         Pesan Sekarang di WhatsApp
                     </a>
-                </div>
+                </section>
 
-                <div className="bg-surface py-20">
-                    <div className="mx-auto max-w-6xl px-4">
-                        <h2 className="font-display text-3xl font-semibold center mb-16 text-center">Cara Mudah Pesanin</h2>
-                        <div className="grid md:grid-cols-4 gap-8">
-                            {steps.map((step, idx) => (
-                                <div key={idx} className="flex flex-col items-center text-center">
-                                    <div className="h-16 w-16 rounded-full bg-paper flex items-center justify-center mb-6 text-leaf">
-                                        <step.icon className="h-8 w-8" />
+                <section className="bg-paper px-[clamp(20px,5vw,48px)] py-20 text-center text-ink">
+                    <div className="mx-auto max-w-[1200px]">
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf">
+                            CARA PESAN
+                        </p>
+                        <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                            Cara mudah Pesanin.
+                        </h2>
+                        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-ink">
+                            Empat langkah singkat dari chat pertama sampai belanjaan tiba di dapur Anda.
+                        </p>
+                        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                            {steps.map((step, index) => (
+                                <article
+                                    key={step.title}
+                                    className="rounded-3xl border border-line bg-surface p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-leaf hover:shadow-xl"
+                                >
+                                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-leaf/10 text-leaf">
+                                        <step.icon className="h-7 w-7" aria-hidden="true" />
                                     </div>
-                                    <h3 className="font-semibold text-lg mb-2">{step.title}</h3>
-                                    <p className="text-muted-ink text-sm">{step.desc}</p>
-                                </div>
+                                    <span className="mt-4 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-ink">
+                                        Langkah {index + 1}
+                                    </span>
+                                    <h3 className="mt-2 font-display text-xl font-semibold text-ink">{step.title}</h3>
+                                    <p className="mt-3 text-sm leading-relaxed text-muted-ink">{step.desc}</p>
+                                </article>
                             ))}
                         </div>
                     </div>
-                </div>
+                </section>
             </main>
             <SiteFooter />
         </>

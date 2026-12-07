@@ -15,7 +15,7 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
         <>
             <Head title="Casayur" />
             <SiteHeader poOpen={poOpen} />
-            <main className="min-h-screen bg-[--ink]">
+            <main className="min-h-screen bg-ink">
                 <Hero
                     eyebrow="Pasar segar setiap hari"
                     title="Sayur segar untuk dapur hari ini."
@@ -25,17 +25,17 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
                 />
 
                 {/* Pilihan Belanja & 2 Kartu Vertikal Sesuai Referensi */}
-                <section className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,48px)] py-20 text-[--paper]">
+                <section className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,48px)] py-20 text-paper">
                     <div className="grid items-center gap-12 lg:grid-cols-12">
                         {/* Kiri: Teks Pilihan Belanja */}
                         <div className="space-y-4 lg:col-span-5">
-                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[--leaf]">
+                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf">
                                 BELANJA SESUAI KEBUTUHAN
                             </p>
-                            <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl text-[--paper]">
+                            <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl text-paper">
                                 Pilihan belanja hari ini.
                             </h2>
-                            <p className="text-base leading-relaxed text-[--muted-ink]">
+                            <p className="text-base leading-relaxed text-paper/70">
                                 Pilih cara belanja yang paling cocok. Ready stock untuk kebutuhan hari ini atau preorder untuk panen segar besok pagi.
                             </p>
                         </div>
@@ -43,7 +43,7 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
                         {/* Kanan: 2 Kartu Kategori Vertikal (Ready Stock & Preorder) */}
                         <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
                             {/* Kartu Ready Stock */}
-                            <div className="group relative flex h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-[--line] bg-[--surface] p-6 text-white shadow-lg transition-transform duration-300 hover:scale-[1.02]">
+                            <div className="group relative flex h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-6 text-white shadow-lg transition-transform duration-300 hover:scale-[1.02]">
                                 <img
                                     src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
                                     alt="Ready Stock Sayuran Segar"
@@ -67,7 +67,7 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
                                     <div className="pt-2">
                                         <Link
                                             href="/products?category=ready"
-                                            className="inline-flex items-center gap-2 rounded-full bg-[--leaf] px-5 py-2.5 text-xs font-semibold text-white transition-all hover:bg-[--leaf-deep]"
+                                            className="inline-flex items-center gap-2 rounded-full bg-leaf px-5 py-2.5 text-xs font-semibold text-white transition-all hover:bg-leaf-deep"
                                         >
                                             Pesan Sekarang →
                                         </Link>
@@ -76,7 +76,7 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
                             </div>
 
                             {/* Kartu Preorder */}
-                            <div className="group relative flex h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-[--line] bg-[--surface] p-6 text-white shadow-lg transition-transform duration-300 hover:scale-[1.02]">
+                            <div className="group relative flex h-[380px] flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-6 text-white shadow-lg transition-transform duration-300 hover:scale-[1.02]">
                                 <img
                                     src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=800&q=80"
                                     alt="Preorder Hasil Bumi Segar"
@@ -85,7 +85,7 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/20" />
 
                                 <div className="relative z-10 flex items-start justify-end">
-                                    <span className="inline-flex rounded-full bg-[--turmeric]/90 px-3 py-1 text-xs font-medium text-[--ink] backdrop-blur-md">
+                                    <span className="inline-flex rounded-full bg-turmeric/90 px-3 py-1 text-xs font-medium text-ink backdrop-blur-md">
                                         09.00 - 12.00 WIB
                                     </span>
                                 </div>
@@ -100,7 +100,7 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
                                     <div className="pt-2">
                                         <Link
                                             href="/products?category=po"
-                                            className="inline-flex items-center gap-2 rounded-full bg-[--turmeric] px-5 py-2.5 text-xs font-semibold text-[--ink] transition-all hover:brightness-105"
+                                            className="inline-flex items-center gap-2 rounded-full bg-turmeric px-5 py-2.5 text-xs font-semibold text-ink transition-all hover:brightness-105"
                                         >
                                             Pesan Sekarang →
                                         </Link>
@@ -111,11 +111,11 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
                     </div>
                 </section>
 
-                <section id="layanan" className="bg-[--paper] px-[clamp(20px,5vw,48px)] py-20 text-center">
+                <section id="layanan" className="bg-paper px-[clamp(20px,5vw,48px)] py-20 text-center">
                     <div className="mx-auto max-w-[1200px]">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[--leaf]">LAYANAN CASAYUR</p>
-                        <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight text-[--ink] sm:text-5xl">Belanja lebih mudah, setiap hari.</h2>
-                        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[--muted-ink]">Layanan praktis untuk memastikan kebutuhan sayur segar Anda terpenuhi dengan nyaman dan terpercaya.</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf">LAYANAN CASAYUR</p>
+                        <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Belanja lebih mudah, setiap hari.</h2>
+                        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-ink">Layanan praktis untuk memastikan kebutuhan sayur segar Anda terpenuhi dengan nyaman dan terpercaya.</p>
                         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
                             {[
                                 [PackageCheck, 'Pre-Order (PO)', 'Pesan lebih awal untuk mendapatkan hasil panen segar sesuai jadwal pengiriman.'],
@@ -130,13 +130,13 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, amount: 0.2 }}
                                     transition={{ delay: index * 0.08, duration: 0.45 }}
-                                    className="group rounded-3xl border border-[--line] bg-[--surface] p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[--leaf] hover:shadow-xl"
+                                    className="group rounded-3xl border border-line bg-surface p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-leaf hover:shadow-xl"
                                 >
-                                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[--leaf]/10 text-[--leaf] transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+                                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-leaf/10 text-leaf transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
                                         <Icon className="h-7 w-7" aria-hidden="true" />
                                     </div>
-                                    <h3 className="mt-5 font-display text-xl font-semibold text-[--ink]">{title as string}</h3>
-                                    <p className="mt-3 text-sm leading-relaxed text-[--muted-ink]">{description as string}</p>
+                                    <h3 className="mt-5 font-display text-xl font-semibold text-ink">{title as string}</h3>
+                                    <p className="mt-3 text-sm leading-relaxed text-muted-ink">{description as string}</p>
                                 </motion.article>
                             ))}
                         </div>
@@ -144,8 +144,8 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
                 </section>
 
                 {/* Produk Terlaris */}
-                <section id="katalog" className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,48px)] py-16 bg-[--paper]">
-                    <h2 className="mb-10 font-display text-4xl font-semibold text-[--ink]">Pesanan Terlaris</h2>
+                <section id="katalog" className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,48px)] py-16 bg-paper">
+                    <h2 className="mb-10 font-display text-4xl font-semibold text-ink">Pesanan Terlaris</h2>
                     <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                         {products.slice(0, 4).map((product, index) => (
                             <ProductCard key={product.id} product={product} poOpen={poOpen} index={index} />
@@ -153,11 +153,11 @@ export default function Welcome({ products = [], poOpen = false }: { products?: 
                     </div>
                 </section>
 
-                <section id="tentang" className="bg-[--paper] px-[clamp(20px,5vw,48px)] py-20 text-[--ink]">
+                <section id="tentang" className="bg-paper px-[clamp(20px,5vw,48px)] py-20 text-ink">
                     <div className="mx-auto max-w-[1200px] text-center">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[--leaf]">TENTANG CASAYUR</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf">TENTANG CASAYUR</p>
                         <h2 className="mx-auto mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">Segar dari sumbernya, dekat dengan dapur Anda.</h2>
-                        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[--muted-ink]">
+                        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-ink">
                             Casayur menghadirkan sayur segar pilihan dari sumber terpercaya langsung ke dapur Anda.
                         </p>
                     </div>

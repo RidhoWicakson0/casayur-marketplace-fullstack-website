@@ -12,8 +12,8 @@ export default function AdminLogin() {
     return (
         <>
             <Head title="Login Admin Casayur" />
-            <div className="relative min-h-svh overflow-hidden bg-[--ink] px-6 py-10 text-[--paper] sm:px-10">
-                <Link href="/" className="group absolute left-6 top-6 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[--paper]/70 transition-colors hover:text-[--leaf] focus:outline-none focus:ring-2 focus:ring-[--leaf] focus:ring-offset-2 focus:ring-offset-[--ink] sm:left-10" aria-label="Kembali ke halaman utama">
+            <div className="relative min-h-svh overflow-hidden bg-ink px-6 py-10 text-paper sm:px-10">
+                <Link href="/" className="group absolute left-6 top-6 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-paper/70 transition-colors hover:text-leaf focus:outline-none focus:ring-2 focus:ring-leaf focus:ring-offset-2 focus:ring-offset-ink sm:left-10" aria-label="Kembali ke halaman utama">
                     <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
                     Kembali ke beranda
                 </Link>
@@ -21,8 +21,8 @@ export default function AdminLogin() {
                     <section className="w-full rounded-2xl border border-line bg-surface p-7 text-ink shadow-2xl shadow-black/10 sm:p-9">
                         <div className="mb-8 text-center">
                             <div className="mb-5 flex items-center justify-center gap-1.5 font-display text-2xl font-bold tracking-tight text-ink">
-                                <Leaf className="h-5 w-5 text-[--leaf]" aria-hidden="true" />
-                                casayur<span className="text-[--leaf]">.</span>
+                                <Leaf className="h-5 w-5 text-leaf" aria-hidden="true" />
+                                casayur<span className="text-leaf">.</span>
                             </div>
                             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-leaf">Area admin</p>
                             <h1 className="mt-2 font-display text-3xl font-bold tracking-tight">Masuk ke dashboard</h1>

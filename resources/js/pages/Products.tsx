@@ -43,7 +43,7 @@ export default function Products({ products = [], poOpen = false }: { products?:
         <>
             <Head title="Produk" />
             <SiteHeader poOpen={poOpen} />
-            <main className="min-h-screen bg-[--ink] text-[--paper]">
+            <main className="min-h-screen bg-ink text-paper">
                 <section className="mx-auto w-full max-w-[1200px] px-[clamp(20px,5vw,48px)] py-16 sm:py-24">
                     <div className="max-w-2xl">
                         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-leaf">Etalase Casayur</p>

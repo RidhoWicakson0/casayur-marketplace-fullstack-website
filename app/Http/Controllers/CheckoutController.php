@@ -46,7 +46,7 @@ class CheckoutController extends Controller
 
         $distance = $data['method'] === 'pickup' ? 0 : $this->distanceFromStore($data['lat'], $data['lng']);
 
-        if ($distance > 20) {
+        if ($distance > (float) config('casayur.max_delivery_km', 20.0)) {
             return response()->json(['error' => 'Alamat di luar radius 20km'], 422);
         }
 
@@ -104,7 +104,7 @@ class CheckoutController extends Controller
 
             $distance = $validated['method'] === 'pickup' ? 0 : $this->distanceFromStore($validated['lat'], $validated['lng']);
 
-            if ($distance > 20) {
+            if ($distance > (float) config('casayur.max_delivery_km', 20.0)) {
                 return back()->withErrors(['error' => 'Alamat di luar radius 20km']);
             }
 
@@ -161,9 +161,6 @@ class CheckoutController extends Controller
 
     private function distanceFromStore(float $lat, float $lng): float
     {
-        return DB::selectOne(
-            'SELECT ST_Distance_Sphere(POINT(?, ?), POINT(?, ?)) / 1000 as distance_km',
-            [$lng, $lat, 106.8166, -6.2000]
-        )->distance_km;
+        return (new OrderService())->distanceKm($lat, $lng);
     }
 }

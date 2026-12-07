@@ -51,7 +51,7 @@ export default function History({ orders = [] }: { orders: Order[] }) {
         <>
             <Head title="Riwayat Pesanan - Casayur" />
             <SiteHeader poOpen={false} />
-            <main className="min-h-screen bg-[--ink] text-[--paper]">
+            <main className="min-h-screen bg-ink text-paper">
                 <section className="mx-auto w-full max-w-[1000px] px-[clamp(20px,5vw,48px)] py-12 sm:py-20">
                     <div className="mb-8">
                         <Link

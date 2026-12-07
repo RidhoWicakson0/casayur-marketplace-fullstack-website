@@ -18,8 +18,8 @@ class CheckoutStoreTest extends TestCase
 
         $response = $this->travelTo(Carbon::parse('2026-11-11 08:00'), function () use ($po) {
             return $this->post(route('checkout.store'), [
-                'lat' => -6.2100,
-                'lng' => 106.8166,
+                'lat' => -6.9150,
+                'lng' => 109.3789,
                 'method' => 'pickup',
                 'payment_method' => 'manual',
             'customer_name' => 'Budi',
@@ -39,8 +39,8 @@ class CheckoutStoreTest extends TestCase
         $ready = Product::create(['name' => 'Bayam', 'category' => 'ready', 'price' => 10000, 'stock' => 5]);
 
         $response = $this->post(route('checkout.store'), [
-            'lat' => -6.2600,
-            'lng' => 106.8166,
+            'lat' => -6.9600,
+            'lng' => 109.3789,
             'method' => 'delivery',
                 'address' => 'Jl. Sayur 1',
             'payment_method' => 'cod',
@@ -58,8 +58,8 @@ class CheckoutStoreTest extends TestCase
         $ready = Product::create(['name' => 'Bayam', 'category' => 'ready', 'price' => 10000, 'stock' => 5]);
 
         $response = $this->post(route('checkout.store'), [
-            'lat' => -6.2100,
-            'lng' => 106.8166,
+            'lat' => -6.9150,
+            'lng' => 109.3789,
             'method' => 'delivery',
                 'address' => 'Jl. Sayur 1',
             'payment_method' => 'manual',
@@ -78,8 +78,8 @@ class CheckoutStoreTest extends TestCase
         $ready = Product::create(['name' => 'Bayam', 'category' => 'ready', 'price' => 10000, 'stock' => 5]);
 
         $response = $this->post(route('checkout.store'), [
-            'lat' => -6.2100,
-            'lng' => 106.8166,
+            'lat' => -6.9150,
+            'lng' => 109.3789,
             'method' => 'delivery',
                 'address' => 'Jl. Sayur 1',
             'payment_method' => 'manual',

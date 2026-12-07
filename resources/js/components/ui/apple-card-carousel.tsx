@@ -66,7 +66,7 @@ export function AppleCardCarousel({ products, poOpen = false }: AppleCardCarouse
             <CarouselItem key={item.id} className="basis-[78%] sm:basis-[55%] md:basis-[48%] lg:basis-[46%] pl-4">
               <Link
                 href={`/products`}
-                className="group relative flex h-[340px] w-full flex-col justify-between overflow-hidden rounded-3xl border border-[--line] bg-[--surface] p-6 text-white transition-transform duration-300 hover:scale-[1.01]"
+                className="group relative flex h-[340px] w-full flex-col justify-between overflow-hidden rounded-3xl border border-line bg-surface p-6 text-white transition-transform duration-300 hover:scale-[1.01]"
               >
                 {/* Background image */}
                 {item.image && (
@@ -98,7 +98,7 @@ export function AppleCardCarousel({ products, poOpen = false }: AppleCardCarouse
                   <h3 className="font-display text-2xl font-semibold leading-tight text-white">
                     {item.name}
                   </h3>
-                  <p className="text-sm font-medium text-[--turmeric]">
+                  <p className="text-sm font-medium text-turmeric">
                     Rp {item.price?.toLocaleString("id-ID")} / {item.unit}
                   </p>
                 </div>
